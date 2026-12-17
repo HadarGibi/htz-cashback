@@ -14,8 +14,10 @@ A static HTML version of the htzone.co.il/cashback page, with one link for three
 - `site.css`: the site's original CSS bundle.
 - `img/`, `fonts/`: images, logos, videos and the Polin / Google Sans fonts.
 
-## Run locally
-The page loads `content.json` with `fetch`, so serve the folder instead of opening the file directly:
+## Open locally
+Double-click `index.html`. Browsers block reading `content.json` from a local file, so this export also carries a copy of `content.json` inside `index.html` (`<script id="htz-content">`), and the page falls back to it.
+
+When served over http (or in the artifact), the page reads `content.json` itself. If you edit `content.json` and open the file directly, either re-export, or serve the folder:
 
 ```
 python3 -m http.server 8000
