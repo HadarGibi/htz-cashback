@@ -15,7 +15,7 @@
  ],
  "defaultAudience": "active",
  "showSwitcher": true,
- "teamAlways": true,
+ "teamAlways": false,
  "audiences": {
   "active": "קהל א · פעילים",
   "dormant": "קהל ב · רדומים",
