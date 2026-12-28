@@ -2675,30 +2675,5 @@ const els=[...document.querySelectorAll('#where .aud-where-in>*,#calculator>h2,#
 els.forEach((e,i)=>{e.classList.add('rv');const sib=[...e.parentElement.children].indexOf(e);e.style.setProperty('--rd',Math.min(sib,5)*.12+'s');});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 els.forEach(e=>io.observe(e));})();
-</script><!-- CLIENT LINK ONLY (not in the artifact): the round button switches desktop / mobile on click, no menu. Re-add before </body> after every sync. -->
-<style>
-#nh-bar .nh-b-p{display:none!important}
-#nh-bar .nh-b-fab{display:grid!important}
-#aud-switch{display:none!important}
-html.nh-bar-open #nh-dev{padding-left:0}
-</style>
-<script>
-(()=>{const bar=document.getElementById('nh-bar');if(!bar)return;
-const fab=bar.querySelector('.nh-b-fab'),opt=k=>bar.querySelector('[data-nd="'+k+'"]');if(!fab||!opt('d')||!opt('m'))return;
-const svg=p=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
-const icon={d:svg('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'),m:svg('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.2h2"/>')};
-const next=()=>opt('m').getAttribute('aria-pressed')==='true'?'d':'m';
-const paint=()=>{const n=next(),t=n==='m'?'מעבר לתצוגת מובייל':'מעבר לתצוגת דסקטופ';fab.innerHTML=icon[n];fab.title=t;fab.setAttribute('aria-label',t);};
-if(!bar.classList.contains('min'))bar.querySelector('.nh-b-x').click();
-fab.removeAttribute('aria-controls');fab.removeAttribute('aria-expanded');
-bar.addEventListener('click',e=>{if(!e.target.closest('.nh-b-fab'))return;e.stopImmediatePropagation();e.preventDefault();opt(next()).click();},true);
-new MutationObserver(paint).observe(opt('m'),{attributes:true,attributeFilter:['aria-pressed']});
-new MutationObserver(()=>{if(fab.hasAttribute('aria-expanded'))fab.removeAttribute('aria-expanded');}).observe(fab,{attributes:true,attributeFilter:['aria-expanded']});
-paint();
-/* no menu here, so #active / #dormant / #new must also hold after a refresh (the page itself falls back to the default) */
-const root=document.documentElement,hold=()=>dispatchEvent(new HashChangeEvent('hashchange'));
-if(root.dataset.audience)hold();else{const mo=new MutationObserver(()=>{if(root.dataset.audience){mo.disconnect();hold();}});mo.observe(root,{attributes:true,attributeFilter:['data-audience']});}
-})();
-</script>
-</body>
+</script></body>
 </html>
