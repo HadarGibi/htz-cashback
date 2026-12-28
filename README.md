@@ -27,3 +27,6 @@ Then open http://localhost:8000/#active
 
 ## Before going live
 Set `"teamAlways": false` in `content.json` so the internal audience switcher is hidden from customers.
+
+## Client link
+The page on GitHub Pages is for the client: the round button switches desktop / mobile directly, without the menu. This is not in the artifact. It lives in `client-toggle.html`, and is pasted into `index.html` right before `</body>`. After syncing `index.html` from the artifact, paste it in again.
